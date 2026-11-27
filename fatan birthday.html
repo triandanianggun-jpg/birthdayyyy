@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe8ef">
+<title>Happy Birthday, Fatan! ♡</title>
+<style>
+  :root { --pink:#f4a9bf; --deep:#b85e7d; --pale:#fff5f8; --white:#fff; --ink:#76515e; }
+  * { box-sizing:border-box }
+  body {
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: radial-gradient(circle at 15% 15%, #fff 0 5%, transparent 28%),
+                linear-gradient(145deg,#fff7fa,#ffe7ef 55%,#fff8fb);
+    overflow-x:hidden;
+  }
+  .sparkle { position:fixed; color:#e99ab3; opacity:.55; pointer-events:none; animation: float 6s ease-in-out infinite; }
+  .s1{top:8%;left:7%;font-size:25px}.s2{top:22%;right:8%;font-size:20px;animation-delay:1s}
+  .s3{bottom:14%;left:9%;font-size:22px;animation-delay:2s}.s4{bottom:9%;right:10%;font-size:28px;animation-delay:3s}
+  @keyframes float { 50%{transform:translateY(-13px) rotate(12deg)} }
+  main { width:min(760px,92%); margin:0 auto; padding:42px 0 55px; text-align:center; }
+  .pill { display:inline-block; padding:8px 16px; border:1px solid #f6c5d4; border-radius:99px; background:#ffffffb8; font-size:12px; letter-spacing:2px; color:var(--deep); }
+  h1 { color:#bd6684; font-family: Georgia,serif; font-size:clamp(42px,9vw,72px); line-height:1.05; margin:22px 0 10px; font-weight:normal; }
+  .subtitle { font-size:15px; line-height:1.8; margin:0 auto 24px; max-width:510px; }
+  .card { background:#ffffffd9; border:1px solid #f8d2de; border-radius:28px; padding:18px; box-shadow:0 16px 45px #d98ba51c; }
+  .video-wrap { overflow:hidden; border-radius:19px; background:#f9dce6; }
+  video { display:block; width:100%; max-height:520px; background:#f9dce6; }
+  .caption { margin:14px 0 4px; color:#b66a83; font-family:Georgia,serif; font-size:19px; }
+  .message { margin:25px auto; padding:24px 22px; max-width:640px; background:#fff9fbcc; border:1px solid #f8d2de; border-radius:24px; line-height:1.9; font-size:15px; }
+  .message h2 { margin:0 0 10px; color:#bd6684; font:normal 27px Georgia,serif; }
+  button { border:0; border-radius:99px; background:#e99ab3; color:white; padding:12px 20px; font-size:14px; cursor:pointer; box-shadow:0 6px 18px #d98ba544; }
+  button:hover { background:#d981a0 }
+  .note { font-size:12px; color:#a77b89; margin-top:12px; }
+  footer { font-size:12px; color:#b58b98; margin-top:28px; }
+  .heart { color:#e58ca8 }
+</style>
+</head>
+<body>
+<div class="sparkle s1">♡</div><div class="sparkle s2">✧</div><div class="sparkle s3">♡</div><div class="sparkle s4">✦</div>
+<main>
+  <div class="pill">A LITTLE SURPRISE FOR YOU</div>
+  <h1>Happy Birthday,<br>Fatan!</h1>
+  <p class="subtitle">Hari spesial untuk seseorang yang semoga selalu dikelilingi hal-hal baik. ♡</p>
+
+  <section class="card">
+    <div class="video-wrap">
+      <video controls playsinline preload="metadata">
+        <source src="fatan-birthday.mp4" type="video/mp4">
+        Browser kamu belum mendukung pemutar video.
+      </video>
+    </div>
+    <div class="caption">A little video, just for you ♡</div>
+  </section>
+
+  <section class="message">
+    <h2>For you, Fatan</h2>
+    <p>Selamat bertambah usia yaa! Semoga di umur yang baru ini banyak hal baik yang datang ke hidup kamu. Semoga selalu sehat, bahagia, dilancarkan semua urusannya, dan apa pun yang lagi kamu usahakan sekarang bisa mendapatkan hasil yang terbaik.</p>
+    <p>Semoga semua keinginan dan doa-doa baik kamu satu per satu bisa terwujud. Jangan terlalu keras sama diri sendiri, jangan lupa istirahat, dan tetap nikmati setiap proses yang sedang kamu jalani.</p>
+    <p>I'm glad I got to know you. Semoga setelah ini ada lebih banyak cerita, pengalaman, dan momen menyenangkan. Tetap jadi diri sendiri, jaga kesehatan, dan jangan lupa bahagia.</p>
+    <p><strong>Enjoy your special day. You deserve all the good things! <span class="heart">♡</span></strong></p>
+  </section>
+
+  <button id="musicBtn" type="button">♫ Play soft birthday music</button>
+  <div class="note">Tekan tombol untuk menyalakan musik lembut. Video bisa diputar langsung dari kotak di atas.</div>
+  <footer>made with love & a little bit of pink ✿</footer>
+</main>
+<script>
+/* Musik instrumental sederhana dibuat langsung di browser; perlu tombol ditekan dulu. */
+let audioCtx, timer, playing = false, step = 0;
+const btn = document.getElementById('musicBtn');
+const notes = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
+function playNote(freq, start) {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine'; osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(0.055, start + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.48);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(start); osc.stop(start + 0.5);
+}
+function tick() {
+  if (!playing) return;
+  const now = audioCtx.currentTime;
+  playNote(notes[step % notes.length], now);
+  if (step % 4 === 0) playNote(notes[(step + 2) % notes.length] / 2, now);
+  step++;
+}
+btn.addEventListener('click', async () => {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') await audioCtx.resume();
+  playing = !playing;
+  if (playing) { tick(); timer = setInterval(tick, 520); btn.textContent = 'Ⅱ Pause music'; }
+  else { clearInterval(timer); btn.textContent = '♫ Play soft birthday music'; }
+});
+</script>
+</body>
+</html>
